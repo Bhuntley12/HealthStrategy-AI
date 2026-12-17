@@ -13,13 +13,13 @@ function irr(flow){
 }
 function simulate(x,event=x.event){
  const [,pop]=cities[x.city],scale=x.size
- const eligible=pop
+ const eligible=pop+(x.extra||0)
  const cost=x.capital*scale, wc=x.reserve*scale, rows=[], flow=[-cost-wc]
  let balance=flow[0],pay=null
  for(let y=1;y<=x.years;y++){
    const shock=y>=2?event:'Normal'
    const demand=eligible*x.capture/100*(1+x.growth/100)**(y-1)*(shock==='New competitor'?.8:shock==='Referral agreement'?1.2:1)
-   const visits=Math.round(Math.min(demand,x.capacity*scale))
+   const visits=Math.min(Math.round(demand),Math.floor(x.capacity*scale))
    const revenue=visits*x.price, expenses=visits*x.unit+x.fixed*(.35+.65*scale)*(shock==='Staff shortage'?1.12:1)
    const dep=y<=5?cost/5:0, tax=Math.max(0,revenue-expenses-dep)*x.tax/100
    const exit=y===x.years?wc+cost*Math.max(0,1-y/5):0
