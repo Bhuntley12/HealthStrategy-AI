@@ -4,17 +4,19 @@
 <p>You lead a regional health system. Choose a market, size your facility and defend your investment to the board.</p>
 <div id="markets"></div>
 <p class="note">U.S. Census Bureau QuickFacts · July 2025 population and change since the April 2020 estimates base. Under-18 share is shown for context. Each clinic link is one family medicine example, not a competitor count.</p>
+<aside class="research"><div><small>REGIONAL PROVIDER EXAMPLE</small><p id="provider"></p><p>Use this example to investigate referrals and competition. It gives no estimate of available capacity.</p></div>
+<div><small>LOCAL WAGE BENCHMARKS</small><p>Provo–Orem mean annual wages · May 2023<br>Registered nurse <b>$79,910</b> · Medical assistant <b>$39,040</b></p><p><a href="https://www.bls.gov/oes/2023/may/oes_39340.htm" target="_blank" rel="noopener">BLS occupational estimates ↗</a> · Historical wages exclude benefits. Use them to check fixed costs.</p></div></aside>
 <div class="layout"><form id="plan">
 <small>02 &nbsp; / &nbsp; YOUR DECISIONS</small><h2>Expansion plan</h2>
 <label>Specialty<select id="service" name="service"></select></label>
 <label>Facility size<select name="size"><option value=".65">Compact · 65% capacity</option><option selected value="1">Standard · 100% capacity</option><option value="1.4">Regional · 140% capacity</option></select></label>
 <div id="basic" class="pair"></div>
-<details><summary>Financial assumptions</summary><p>Illustrative standard site. Changing specialty resets the first six inputs.</p><div id="advanced" class="pair"></div></details>
+<details><summary>Financial assumptions</summary><p>Illustrative standard site. Changing specialty resets the first six inputs. Fixed costs include payroll, rent and overhead. Enter net collections after payer discounts per encounter, scan or procedure.</p><div id="advanced" class="pair"></div></details>
 <label>Hypothetical event · Year 2 onward<select name="event"><option>Normal</option><option>New competitor</option><option>Referral agreement</option><option>Staff shortage</option></select></label>
 <p class="note" id="shock"></p><button class="primary">Run simulation →</button></form>
 <section id="report" aria-live="polite"></section></div>
 <details class="panel"><summary>How the model works</summary>
-<p>Only Census population feeds the forecast. First-year visits equal residents × assumed visits per 100 ÷ 100, capped at capacity. Repeat visits count. Surrounding cities are excluded. Historical growth and age mix inform your judgment. All operating inputs are hypothetical and use constant dollars.</p>
+<p>Start with Census population and add any assumed outside residents within reach. First-year visits equal this combined population × assumed visits per 100 ÷ 100, capped at capacity. Repeat visits count. Outside residents default to zero. Avoid double counting residents across markets. Historical growth and age mix inform your judgment. All operating inputs are hypothetical and use constant dollars.</p>
 <p>Size scales investment, reserve, capacity and 65% of fixed costs. The other 35% stays constant. Operating cash flow equals collections less variable and fixed cash costs and tax on positive earnings after five-year straight-line depreciation. No loss credits or debt financing. At exit the reserve returns and assets sell at book value.</p>
 <p>NPV discounts year-end flows and subtracts upfront investment and reserve. IRR is the rate that sets NPV to zero, shown only for one cash-flow sign change. Payback uses the first undiscounted recovery, interpolating operations within a year and crediting exit proceeds only at year-end. Educational estimates only.</p></details>
 <footer>HealthStrategy AI &nbsp; / &nbsp; Developed by Bryan Huntley</footer></main>
