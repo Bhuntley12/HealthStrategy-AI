@@ -12,3 +12,11 @@ const services={
  'Diagnostic imaging center':[2300000,1200000,480,90,5,6400],
  'Specialty orthopedic clinic':[900000,1060000,285,60,6,7500]
 }
+// Regional examples only. No inference about available appointments or market share.
+const providers={
+ 'Urgent care center':['Revere Health · Provo Urgent Care','https://reverehealth.com/departments/provo-urgent-care/'],
+ 'Primary care clinic':['Revere Health · Orem Family Medicine',cities[1][5]],
+ 'Outpatient surgery center':['Central Utah Surgical Center · Provo','https://centralutahsurgical.com/about/'],
+ 'Diagnostic imaging center':['Revere Health · Provo Imaging','https://reverehealth.com/departments/provo-imaging-2/'],
+ 'Specialty orthopedic clinic':['Revere Health · Provo Orthopedic Surgery','https://reverehealth.com/departments/provo-orthopedic-surgery/']
+}
