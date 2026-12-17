@@ -2,3 +2,10 @@
 @media(max-width:850px){.layout{grid-template-columns:1fr}header small{display:none}}
 @media(max-width:650px){#markets,.metrics{grid-template-columns:1fr;gap:8px}.metrics div{display:flex;justify-content:space-between;align-items:center}section,form{padding:15px}article{padding-bottom:9px}article button{padding:7px 0}.row{flex-wrap:wrap}}
 @media print{form,#markets,main>p,main>small,h1,button,footer,.consult{display:none}.layout{display:block}main{width:100%;padding:0}.metrics,.metrics b{color:black}section{border:none}*{print-color-adjust:exact}table{font-size:10px}td,th{padding:4px}}
+.research{margin:18px 0;background:#102f47;color:white;border-radius:14px;padding:18px 22px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.research a,.research small{color:#75ecda}.research p{color:#e1eef6;font-size:14px;margin:6px 0}
+.compare{margin:14px 0 20px}.compare th,.compare td{padding:8px 5px}.chosen{background:#e5f6f3;font-weight:650}
+.loss{color:#9b3e18}.gain{color:#006d64}.compare span{display:inline-block;vertical-align:middle;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:5px}
+#stress{border:1px solid #d3e1e7;border-radius:12px;padding:14px;margin:12px 0}#stress p{margin:4px 0 0}
+@media(max-width:650px){.research{grid-template-columns:1fr;gap:10px;padding:15px}.compare table{font-size:12px}.compare td,.compare th{padding:8px 3px}}
+@media print{.research,#stress button{display:none}section,.layout{display:block}.compare,#stress,.chart,.scroll{break-inside:avoid}section{padding:0}body{font-size:12px}.chart{max-height:145px}}
